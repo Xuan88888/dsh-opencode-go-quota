@@ -1,6 +1,6 @@
 {
   "name": "dsh-opencode-go-quota",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "OpenCode Go quota in the DeepSeek Harness sidebar footer: 5-hour, weekly and monthly remaining percentages, reset countdowns, expected availability date, a detail view and a collapsible capsule.",
   "type": "module",
   "license": "MIT",
@@ -28,6 +28,7 @@
     "locale",
     "docs",
     "assets",
+    "test",
     "icon.svg",
     "README.md",
     "LICENSE"
@@ -44,6 +45,9 @@
   "engines": {
     "node": ">=20",
     "dsh": "^0.4.0-rc.1"
+  },
+  "scripts": {
+    "test": "node --test"
   },
   "repository": {
     "type": "git",

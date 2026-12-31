@@ -7,6 +7,7 @@ export const inject = ["webServer", "credentials"];
 
 const USAGE_URL = "https://opencode.ai/inference/go/v1/usage";
 const CACHE_TTL_MS = 60_000;
+const DEFAULT_KEY_REF = "OPENCODE_GO_API_KEY";
 
 let cached = null;
 
@@ -51,13 +52,28 @@ function readLocalKey() {
   return "";
 }
 
-async function resolveKey(ctx) {
+function keyRefOf(config) {
+  return typeof config?.apiKeyRef === "string" && config.apiKeyRef.trim() ? config.apiKeyRef.trim() : DEFAULT_KEY_REF;
+}
+
+async function resolveKey(ctx, config) {
+  const refName = keyRefOf(config);
   try {
     const { credentialRef } = await import("@deepseek-ai/dsh-credentials");
-    const cred = await ctx.credentials?.resolve(credentialRef("OPENCODE_GO_API_KEY"));
+    const cred = await ctx.credentials?.resolve(credentialRef(refName));
     if (cred?.value) return cred.value;
   } catch {}
+  if (process.env[refName]) return process.env[refName];
   return readLocalKey();
+}
+
+function parseUsage(json) {
+  const usage = json?.usage || {};
+  return {
+    rolling: usage.rolling ?? null,
+    weekly: usage.weekly ?? null,
+    monthly: usage.monthly ?? null,
+  };
 }
 
 async function fetchUsage(key) {
@@ -68,13 +84,7 @@ async function fetchUsage(key) {
   if (res.status === 401) return { error: "密钥无效（401）" };
   if (res.status === 403) return { error: "无 Go 订阅权限（403）" };
   if (!res.ok) return { error: `额度接口返回 ${res.status}` };
-
-  const usage = (await res.json())?.usage || {};
-  return {
-    rolling: usage.rolling ?? null,
-    weekly: usage.weekly ?? null,
-    monthly: usage.monthly ?? null,
-  };
+  return parseUsage(await res.json());
 }
 
 function sendJson(res, status, body) {
@@ -85,7 +95,7 @@ function sendJson(res, status, body) {
   res.end(JSON.stringify(body));
 }
 
-export function apply(ctx) {
+export function apply(ctx, config) {
   ctx.effect(() =>
     ctx.webServer.register({
       kind: "exact",
@@ -103,7 +113,7 @@ export function apply(ctx) {
           return;
         }
 
-        const key = await resolveKey(ctx);
+        const key = await resolveKey(ctx, config);
         const data = key ? await fetchUsage(key) : { error: "未找到 OpenCode Go 密钥" };
         if (!data.error) cached = { at: now, data };
         sendJson(res, 200, data);
@@ -111,3 +121,5 @@ export function apply(ctx) {
     }),
   );
 }
+
+export const __internal = { parseUsage, keyRefOf };
