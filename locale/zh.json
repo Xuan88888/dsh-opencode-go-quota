@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenCode Go 额度",
+    "description": "在 DSH 侧栏左下角显示 OpenCode Go 的 5 小时 / 周 / 月剩余额度、重置倒计时与预计可用日期，支持详情视图和收起成单行胶囊。",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,4 @@
+# dsh-opencode-go-quota bundle patch
+- insert:
+    - id: opencode-go-quota
+      name: dsh-opencode-go-quota

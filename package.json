@@ -1,0 +1,53 @@
+{
+  "name": "dsh-opencode-go-quota",
+  "version": "0.1.0",
+  "description": "OpenCode Go quota in the DeepSeek Harness sidebar footer: 5-hour, weekly and monthly remaining percentages, reset countdowns, expected availability date, a detail view and a collapsible capsule.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "opencode",
+    "opencode-go",
+    "quota",
+    "usage",
+    "sidebar"
+  ],
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale",
+    "docs",
+    "assets",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": "^0.4.0-rc.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xuan88888/dsh-opencode-go-quota.git"
+  },
+  "homepage": "https://github.com/Xuan88888/dsh-opencode-go-quota#readme"
+}

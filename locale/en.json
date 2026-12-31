@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "OpenCode Go Quota",
+    "description": "Shows OpenCode Go 5-hour, weekly and monthly remaining quota, reset countdowns and expected availability date in the DSH sidebar footer, with a detail view and a collapsible capsule.",
+    "detail": "docs/DETAIL.md"
+  }
+}
